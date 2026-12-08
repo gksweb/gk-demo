@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GK 앱 체험판 · 헬스 · 축구</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--c:#FF5B2E;--c2:#FF9A3D;--cl:#FFF0E6;--f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body.soc{--c:#0E9A4B;--c2:#2FC46B;--cl:#E3F7EA}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);color:#141B2D;background:radial-gradient(900px 500px at 90% -10%,#D7F5E2,transparent 60%),radial-gradient(900px 500px at -10% 110%,#FFE4D3,transparent 55%),#F5F8F6;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:34px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:1fr}.phoneCol{order:-1}}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;letter-spacing:-.5px;word-break:keep-all}h1 b{color:var(--c)}
+.lead{color:#5B6478;font-size:15px;line-height:1.6;margin:0 0 18px;word-break:keep-all}
+.ctl{background:#fff;border-radius:18px;padding:16px;display:grid;gap:14px;box-shadow:0 8px 24px rgba(20,60,35,.08);margin-bottom:14px}
+.ctl label{font-size:12px;font-weight:800;color:#5B6478;display:block;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;background:#EEF2F0;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1 1 auto;border:0;background:transparent;color:#5B6478;font:700 13.5px var(--f);padding:9px 8px;border-radius:9px;cursor:pointer;position:relative}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.seg .bd{position:absolute;top:2px;right:4px;min-width:17px;height:17px;border-radius:9px;background:#FFB000;color:#1B2233;font-size:10.5px;line-height:17px;padding:0 4px}
+.tips{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(20,60,35,.08)}
+.tips h2{font-size:16px;margin:0 0 8px}.tips ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.55;word-break:keep-all}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.codes span{font-size:12.5px;background:#F5F8F6;border:1px solid #DDE6E0;border-radius:8px;padding:4px 8px;cursor:pointer}
+.note{font-size:12px;color:#7A8296;margin-top:12px;line-height:1.5}
+.phoneCol{display:flex;justify-content:center;position:sticky;top:16px}
+.phone{width:360px;max-width:100%;height:730px;background:linear-gradient(160deg,#232A3A,#0B0E15);border-radius:48px;padding:11px;box-shadow:0 30px 60px rgba(20,50,35,.28)}
+.app{height:100%;background:#F3F6F5;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;position:relative;color:#1B2233}
+.sb{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;font-weight:700;background:var(--c);color:#fff;flex:none}
+.ah{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--c),var(--c2));color:#fff;padding:6px 18px 20px;border-radius:0 0 22px 22px;flex:none}
+.ah:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 26px,transparent 26px 52px)}
+.ah b{position:relative;font-size:18.5px;display:block}.ah span{position:relative;font-size:12px;opacity:.9}
+.ah i{position:absolute;right:16px;bottom:10px;font-style:normal;font-size:26px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(15deg)}}
+.body{flex:1;overflow-y:auto;padding:14px}
+.nav{height:60px;background:#fff;display:flex;flex:none;box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+.nav button{flex:1;border:0;background:none;font:700 10.5px var(--f);color:#9AA1B2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.nav button i{font-style:normal;font-size:17px;padding:1px 10px;border-radius:10px}.nav button.on{color:var(--c)}.nav button.on i{background:var(--cl)}
+.nav .dot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:#FF3B5C}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{border-radius:16px;padding:12px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 6px 14px rgba(0,0,0,.08)}.k+.k{background:linear-gradient(135deg,#2F6FED,#5B9BFF)}
+.k i{font-style:normal;font-size:11.5px;opacity:.92;display:block}.k b{font-size:24px}.k b small{font-size:12px}
+.sec{font-weight:900;font-size:14px;margin:16px 2px 8px;display:flex;justify-content:space-between;align-items:center}.sec small{font-weight:600;color:#7A8296;font-size:11.5px}
+.row{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,.05);border-left:4px solid var(--c2)}
+.row b{font-size:13.5px;display:block}.row small{display:block;font-size:11.5px;color:#7A8296}.row>div{min-width:0}
+.chip{font-size:11px;font-weight:800;padding:4px 9px;border-radius:10px;background:var(--cl);color:var(--c);white-space:nowrap;border:0;font-family:var(--f)}
+.chip.y{background:#FFF3D6;color:#B87800}.chip.r{background:#FDE5E5;color:#D63B3B}.chip.b{background:#E3EEFF;color:#2F6FED}button.chip{cursor:pointer}
+.amt{font-weight:900;color:var(--c);font-size:13.5px;white-space:nowrap}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.menu button{background:#fff;border:0;border-radius:16px;padding:10px 2px 8px;font:800 11px var(--f);color:#33445F;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative}
+.menu button em{font-style:normal;display:block;width:38px;height:38px;margin:0 auto 5px;border-radius:12px;font-size:19px;line-height:38px;background:var(--cl)}
+.menu button:nth-child(4n+2) em{background:#E3EEFF}.menu button:nth-child(4n+3) em{background:#F0E9FF}.menu button:nth-child(4n+4) em{background:#FFE5EF}
+.menu button.pro:after{content:"PRO";position:absolute;top:4px;right:4px;font-size:8px;font-weight:900;background:#1B2233;color:#C6F432;border-radius:5px;padding:1px 4px}
+.menu button.lk{opacity:.55}.menu button.lk:after{content:"🔒";position:absolute;top:3px;right:5px;font-size:11px}
+.pin{background:#fff;border-radius:18px;padding:14px;text-align:center}.pin .q{font-size:13px;color:#5B6478;font-weight:700}
+.dots{display:flex;justify-content:center;gap:10px;margin:10px 0 2px}.dots span{width:40px;height:48px;border-radius:10px;background:#F1F3F8;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.keys button{border:0;background:#fff;border-radius:12px;padding:11px 0;font:800 18px var(--f);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}.keys .go{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font-size:14px}
+.ok{margin-top:10px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:14px;padding:11px;text-align:center}.ok.err{background:#D63B3B}.ok b{display:block;font-size:14.5px}.ok span{font-size:12px;opacity:.92}
+.btn{display:block;width:100%;border:0;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:12px;padding:11px;font:800 13.5px var(--f);cursor:pointer;margin-top:8px;box-shadow:0 6px 14px rgba(0,0,0,.12)}.btn.ghost{background:var(--cl);color:var(--c);box-shadow:none}
+.field{margin-bottom:9px}.field label{display:block;font-size:11.5px;font-weight:700;color:#5B6478;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;border:1px solid #DDE2EC;border-radius:10px;padding:9px 10px;font:500 13.5px var(--f);background:#fff;color:#1B2233}
+.inp{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.55;box-shadow:0 1px 3px rgba(0,0,0,.05)}.inp i{font-style:normal;font-size:11px;color:#7A8296;display:block;font-weight:700}
+.lock{background:#1B2233;color:#fff;border-radius:14px;padding:14px;text-align:center;font-size:12.5px;line-height:1.6}.lock b{display:block;color:#C6F432;font-size:14.5px;margin-bottom:3px}
+.big{background:#fff;border-radius:16px;padding:14px;text-align:center;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.05)}.big small{display:block;font-size:11.5px;color:#7A8296;font-weight:700}.big b{font-size:28px;color:var(--c)}
+.pcard{position:relative;overflow:hidden;border-radius:20px;padding:15px;background:linear-gradient(135deg,#1B2233,#2B3A5C);color:#fff;display:flex;align-items:center;gap:14px;box-shadow:0 10px 24px rgba(27,34,51,.3)}
+.jersey{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:900 24px var(--f);display:flex;align-items:center;justify-content:center;flex:none}
+.pcard b{font-size:19px;display:block}.pcard small{font-size:11.5px;opacity:.8;display:block}.streak{display:inline-block;margin-top:5px;background:#FF7A1A;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:800}
+.hw{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:7px;cursor:pointer;border:0;width:100%;font:700 13px var(--f);color:#1B2233;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hw span{width:22px;height:22px;border-radius:7px;border:2px solid #D5DCD8;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;color:#fff}.hw.on span{background:var(--c);border-color:var(--c)}.hw.on{color:#9AA1B2;text-decoration:line-through}
+.coach{background:#FFF7E8;border-radius:14px;padding:12px;font-size:12.5px;line-height:1.55;color:#5B4410}.coach b{display:block;font-size:11.5px;color:#C46A00;margin-bottom:3px}
+.roster{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.pl{flex:none;width:74px;background:#fff;border:0;border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;font-family:var(--f)}
+.pl em{font-style:normal;display:block;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--cl);color:var(--c);font-weight:900;font-size:12px;line-height:34px}.pl.in em{background:var(--c);color:#fff}.pl b{display:block;font-size:12px}.pl small{font-size:10px;color:#7A8296}
+.rb{display:flex;align-items:center;gap:8px;font-size:12px;margin:8px 0}.rb span{width:64px;font-weight:700}.rb div{flex:1;height:10px;background:#E6EAF0;border-radius:6px;overflow:hidden}.rb div i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c2))}.rb b{width:44px;text-align:right}
+/* chat */
+.chatwrap{display:flex;flex-direction:column;height:100%;margin:-14px;background:#D6E6F2}
+.msgs{flex:1;overflow-y:auto;padding:12px}
+.m{display:flex;gap:7px;margin-bottom:10px;align-items:flex-end}.m.me{justify-content:flex-end}
+.m .av{flex:none;width:34px;height:34px;border-radius:12px;background:#fff;color:var(--c);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.m .bb{background:#fff;border-radius:16px;padding:9px 12px;font-size:13px;line-height:1.45;max-width:220px;box-shadow:0 1px 2px rgba(0,0,0,.06)}.m.me .bb{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff}
+.m .tm{font-size:10px;color:#6B7A88}
+.typing .bb{color:#7A8296}
+.cin{display:flex;gap:6px;padding:8px;background:#fff;flex:none}.cin input{flex:1;border:1px solid #DDE2EC;border-radius:20px;padding:9px 12px;font:500 13px var(--f)}.cin button{border:0;border-radius:20px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:800 13px var(--f);padding:0 14px;cursor:pointer}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:0 8px 8px;background:#fff;flex:none}.quick button{flex:none;border:1px solid var(--cl);background:var(--cl);color:var(--c);border-radius:14px;padding:5px 10px;font:700 11.5px var(--f);cursor:pointer}
+.clist button{width:100%;text-align:left;border:0;font-family:var(--f);cursor:pointer}
+.toast{position:absolute;left:12px;right:12px;top:40px;background:#1B2233;color:#fff;border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(-130%);opacity:0;transition:.35s;z-index:5}.toast.show{transform:none;opacity:1}.toast b{color:#C6F432}.toast .ph{display:block;font-size:10.5px;opacity:.75}
+.pitch{position:relative;width:100%;aspect-ratio:68/100;background:repeating-linear-gradient(180deg,#2E9E5B 0 10%,#289153 10% 20%);border-radius:12px;overflow:hidden;border:2px solid #fff}
+.pitch .ln{position:absolute;border:2px solid rgba(255,255,255,.75)}
+.tok{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;color:#0E9A4B;font:800 11px var(--f);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.3)}.tok.gk{background:#FFC72C;color:#1B2233}.tok.me{background:#FF7A1A;color:#fff;box-shadow:0 0 0 4px #FF7A1A66}
+.tok small{position:absolute;top:31px;left:50%;transform:translateX(-50%);font-size:9.5px;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.ah i{animation:none}.toast{transition:none}}
+</style></head><body>
+<div class="wrap">
+<section>
+ <h1>GK 앱 <b>직접 눌러보는 체험판</b></h1>
+ <p class="lead">헬스장과 축구클럽, 업종을 바꿔 가며 원장님·선생님·학부모·회원(학생) 화면을 각각 체험해 보세요. 출석 체크, 자동 알림, 1:1 채팅, 회비·급여 권한까지 실제처럼 움직입니다.</p>
+ <div class="ctl">
+  <div><label>업종</label><div class="seg" id="bizSeg"><button data-v="gym" aria-pressed="true">🏋️ GK 헬스</button><button data-v="soc" aria-pressed="false">⚽ GK 축구</button></div></div>
+  <div><label>상품</label><div class="seg" id="planSeg"><button data-v="std" aria-pressed="true">STANDARD</button><button data-v="dlx" aria-pressed="false">DELUXE</button></div></div>
+  <div><label>누구의 화면으로 볼까요</label><div class="seg" id="roleSeg"></div></div>
+ </div>
+ <div class="tips"><h2>이렇게 체험해 보세요</h2><ol>
+  <li><b>원장님</b> 화면에서 출석체크 → 번호 4자리를 누르면 알림이 갑니다.</li>
+  <li><b>회비·매출</b>은 원장님만 볼 수 있어요. 선생님 화면에서는 🔒로 잠겨 있습니다.</li>
+  <li><b>급여</b>는 원장님은 전체를, <b>선생님 1·2·3</b>은 각자 자기 급여만 봅니다.</li>
+  <li><b>채팅</b>에서 메시지를 보내면 상대방이 실제처럼 답장합니다.</li>
+  <li>아래 이름을 누르면 그 사람의 회원(학생) 화면으로 바뀝니다.</li>
+  <li><b>DELUXE</b>로 바꾸면 리포트·식단(헬스)·작전판(축구)이 열립니다.</li></ol>
+  <div class="codes" id="codes"></div>
+  <p class="note">"GK 헬스", "GK 축구"와 모든 인물·금액은 체험용 가상 자료입니다. 새로고침하면 처음 상태로 돌아갑니다.</p></div>
+</section>
+<div class="phoneCol"><div class="phone"><div class="app">
+ <div class="sb"><span id="clock">9:41</span><span>●●● ▮</span></div>
+ <div class="ah" id="ah"></div><div class="body" id="body"></div><nav class="nav" id="nav"></nav><div class="toast" id="toast"></div>
+</div></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const B={
+ gym:{name:'GK 헬스',icon:'🏋️',staffT:'트레이너',memT:'회원',
+  staff:[{name:'김태훈',base:1800000,per:16000,cnt:86,hist:[2980000,2860000]},{name:'이수진',base:1600000,per:16000,cnt:64,hist:[2620000,2540000]},{name:'박준영',base:1500000,per:16000,cnt:41,hist:[2100000,2050000]}],
+  mem:[{code:'3815',name:'박지은',pass:'PT 20회',left:11,st:0,fee:1100000,paid:true},{code:'2741',name:'최민혁',pass:'PT 10회',left:2,st:0,fee:600000,paid:true},{code:'5092',name:'정수아',pass:'헬스 3개월',left:'D-3',st:1,fee:270000,paid:false},{code:'6630',name:'한도윤',pass:'PT 30회',left:24,st:1,fee:1500000,paid:true},{code:'7418',name:'오세린',pass:'PT 10회',left:7,st:2,fee:600000,paid:false}],
+  hw:['스쿼트 40kg × 12회 × 4세트','플랭크 1분 × 3세트','물 2L 마시기'],
+  reply:['네 트레이너님! 알겠습니다 💪','오늘도 열심히 해볼게요 🔥','식단 사진 바로 올릴게요 🥗','내일 PT 시간 그대로 맞죠?'],
+  sreply:['좋아요! 내일 하체 데이 준비해 오세요 🔥','식단 잘 지키셨네요 👍','스트레칭 꼭 하고 주무세요!','네 그 시간 그대로입니다 😊']},
+ soc:{name:'GK 축구',icon:'⚽',staffT:'코치',memT:'선수',
+  staff:[{name:'이준호',base:1700000,per:15000,cnt:48,hist:[2380000,2310000]},{name:'김민수',base:1500000,per:15000,cnt:40,hist:[2120000,2080000]},{name:'박성훈',base:1500000,per:15000,cnt:36,hist:[2010000,1990000]}],
+  mem:[{code:'1207',name:'김도윤',no:10,cls:'초등부 선수반',st:0,fee:150000,paid:true},{code:'2315',name:'이서준',no:7,cls:'초등부 선수반',st:0,fee:150000,paid:false},{code:'3048',name:'박지후',no:1,cls:'초등부 선수반',st:0,fee:150000,paid:true},{code:'4182',name:'최현우',no:5,cls:'유치부 취미반',st:1,fee:120000,paid:true},{code:'5260',name:'정우진',no:9,cls:'중등부 선수반',st:2,fee:170000,paid:false}],
+  hw:['양발 리프팅 각 30회','벽 패스 50회','줄넘기 3분 × 2세트'],
+  reply:['네 코치님 감사합니다 😊','오늘도 잘 부탁드려요!','다음 주 수요일은 병원 때문에 빠져요','집에서도 연습 열심히 하고 있어요 ⚽'],
+  sreply:['네 어머님, 결석 처리해 둘게요 😊','요즘 패스가 정말 좋아졌어요 ⚽','오늘 골도 넣었어요! 🎉','토요일 경기 9:30 집합입니다']}
+};
+const S={biz:'gym',plan:'std',role:'admin',tab:'home',child:null,pin:'',result:null,chatWith:null,hw:{},unread:0,data:{}};
+for(const k in B){S.data[k]={mem:B[k].mem.map(m=>({...m,status:'none',inT:null,outT:null})),chats:{},msgs:[]};
+ B[k].mem.forEach(m=>{S.data[k].chats[m.code]=[]})}
+S.data.gym.chats['3815']=[{f:'m',t:'어제',x:'트레이너님 오늘 식단 사진이에요! 🥗'},{f:'s',t:'어제',x:'단백질 좋아요 👍 저녁만 조금 가볍게 가볼까요?'}];
+S.data.soc.chats['1207']=[{f:'m',t:'어제',x:'코치님, 도윤이 요즘 축구가 너무 재밌대요 😊'},{f:'s',t:'어제',x:'네 어머님! 왼발 패스가 정말 좋아졌어요 ⚽'}];
+S.data.gym.msgs=[{t:'어제',x:'<b>[공지]</b> 12월 25일(목) 크리스마스 휴관입니다 🎄'}];
+S.data.soc.msgs=[{t:'어제',x:'<b>[공지]</b> 12월 13일(토) 친선경기 9:30 집합입니다 ⚽'}];
+let simMin=15*60+40;const fmt=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;const won=n=>n.toLocaleString('ko-KR')+'원';
+const b=()=>B[S.biz],D=()=>S.data[S.biz],dlx=()=>S.plan==='dlx';
+const isStaff=()=>S.role.startsWith('t');const tIdx=()=>+S.role.slice(1);
+const roles=()=>[['admin','👑 원장님'],['t0',`${b().staffT} 1`],['t1',`${b().staffT} 2`],['t2',`${b().staffT} 3`],...(S.biz==='soc'?[['parent','학부모']]:[]),['member',S.biz==='soc'?'학생(선수)':'회원']];
+const me=()=>D().mem.find(m=>m.code===S.child)||D().mem[0];
+const myMem=()=>isStaff()?D().mem.filter(m=>m.st===tIdx()):D().mem;
+const stChip=m=>m.status==='in'?[S.biz==='gym'?'운동중':'훈련중','']:m.status==='out'?[S.biz==='gym'?'퇴장':'귀가','b']:['미방문','y'];
+const row=(a,s,c,k='',act='')=>`<div class="row"><div><b>${a}</b>${s?`<small>${s}</small>`:''}</div>${c?(act?`<button class="chip ${k}" data-act="${act}">${c}</button>`:`<span class="chip ${k}">${c}</span>`):''}</div>`;
+function head(t,s){$('ah').innerHTML=`<b>${t}</b><span>${s}</span><i>${b().icon}</i>`}
+function toast(h){const t=$('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+function push(x,who){D().msgs.push({t:fmt(simMin),x});toast(`<span class="ph">푸시 알림 → ${who||(S.biz==='soc'?'학부모님 휴대폰':'회원님 휴대폰')}</span><b>${b().name}</b><br>${x.replace(/<[^>]+>/g,'')}`)}
+function navItems(){const g=S.biz==='gym';
+ if(S.role==='admin')return [['home','⌂','홈'],['check','#','출석체크'],['chat','💬','채팅'],['fee','₩',g?'매출':'회비'],['salary','💼','급여']];
+ if(isStaff())return [['home','⌂','홈'],['check','#','출석체크'],['chat','💬','채팅'],['att','✓','출석'],['salary','💼','내 급여']];
+ if(S.role==='parent')return [['home','⌂','홈'],['noti','✉','알림'],['chat','💬','채팅'],...(dlx()?[['report','★','리포트']]:[['att','✓','출석']])];
+ return [['home','⌂','홈'],['att','✓','출석'],['chat','💬','채팅'],...(dlx()?[[g?'diet':'board',g?'🥗':'🎯',g?'식단':'작전판'],['report','★','리포트']]:[['noti','✉','공지']])]}
+const V={};
+V.home=()=>{if(S.role==='parent')return parentHome();if(S.role==='member')return memberHome();
+ const L=myMem(),inN=L.filter(m=>m.status==='in').length,att=L.filter(m=>m.status!=='none').length,g=S.biz==='gym';
+ const adm=S.role==='admin';
+ head(b().name,adm?`👑 원장님 · 12월 8일 (월)`:`${b().staffT} ${tIdx()+1} · ${b().staff[tIdx()].name} 선생님`);
+ const m=[['members','👥',adm?(g?'전체 회원':'전체 선수'):(g?'내 회원':'내 반')],['check','📲','출석체크'],['att','✅','출석현황'],['chat','💬','채팅'],['notice','📢','공지'],['salary','💼',adm?'직원 급여':'내 급여'],['fee','💳',g?'매출·회원권':'회비',0,!adm],['report','📊','리포트',1]];
+ if(dlx())m.push(g?['diet','🥗','식단',1]:['board','🎯','작전판',1]);
+ return `<div class="kpi"><div class="k"><i>${adm?'오늘 방문':'내 수업 출석'}</i><b>${att}<small>/${L.length}명</small></b></div><div class="k"><i>${g?'지금 운동 중':'지금 훈련장'}</i><b>${inN}<small>명</small></b></div></div>
+ <div class="sec">바로가기</div><div class="menu">${m.map(x=>`<button data-go="${x[4]?'feelock':x[0]}" class="${x[3]?'pro':''} ${x[4]?'lk':''}"><em>${x[1]}</em>${x[2]}</button>`).join('')}</div>
+ <div class="sec">${adm?'오늘 현황':'내 담당'} <small>이름을 누르면 ${b().memT} 화면</small></div><div class="roster">${L.map(p=>`<button class="pl ${p.status}" data-act="stu:${p.code}"><em>${S.biz==='soc'?p.no:p.name[0]}</em><b>${p.name}</b><small>${stChip(p)[0]}</small></button>`).join('')}</div>
+ <div class="sec">오늘 일정</div>${g?row('PT · 박지은','18:00 · 김태훈 트레이너','예정','y')+row('PT · 한도윤','19:00 · 이수진 트레이너','예정','y')+row('그룹 스피닝','20:00 · 박준영 트레이너','예정','y'):row('유치부 취미반','15:00 · 김민수 코치','진행중')+row('초등부 선수반','16:00 · 이준호 코치','예정','y')+row('중등부 선수반','18:00 · 박성훈 코치','예정','y')}`};
+function memberHome(){const c=me(),g=S.biz==='gym',[t]=stChip(c);const h=S.hw[S.biz+c.code]||[true,false,false];S.hw[S.biz+c.code]=h;
+ head(`${c.name} ${g?'회원':'선수'}`,`${b().name} · ${g?c.pass:c.cls}`);
+ return `<div class="pcard"><div class="jersey">${g?'PT':c.no}</div><div><small>${b().name}</small><b>${c.name}</b><small>${g?`${c.pass} · 잔여 ${c.left}${typeof c.left==='number'?'회':''}`:`${c.cls} · 등번호 ${c.no}번`}</small><span class="streak">🔥 ${g?'5주 연속 운동':'7회 연속 출석'}</span></div></div>
+ <div class="kpi" style="margin-top:12px"><div class="k"><i>오늘 상태</i><b style="font-size:19px">${t}</b></div><div class="k"><i>이번 달 출석</i><b>${10+(c.status!=='none'?1:0)}<small>/12회</small></b></div></div>
+ <div class="sec">${g?'오늘 할 일':'가정 연습 과제'} <small>${h.filter(Boolean).length}/3 완료</small></div>${b().hw.map((x,i)=>`<button class="hw ${h[i]?'on':''}" data-act="hw:${i}"><span>${h[i]?'✓':''}</span>${x}</button>`).join('')}
+ <div class="sec">${g?'트레이너':'코치'}님 한마디</div><div class="coach"><b>${b().staff[c.st].name} ${b().staffT}님</b>${g?`${c.name} 회원님, 스쿼트 자세가 정말 좋아졌어요! 이번 주는 하체 무게 올려 봐요 🔥`:`${c.name} 선수, 왼발 패스가 정말 좋아졌어! 이번 주는 수비 전환을 더 빠르게 해 보자 💪`}</div>
+ <button class="btn ghost" data-go="chat">💬 ${b().staff[c.st].name} ${b().staffT}님과 채팅하기</button>`}
+function parentHome(){const c=me(),[t]=stChip(c);head(b().name,`${c.name} 선수 학부모님 · ${c.cls}`);
+ return `<div class="kpi"><div class="k"><i>오늘 상태</i><b style="font-size:19px">${t}</b></div><div class="k"><i>이번 달 출석</i><b>${10+(c.status!=='none'?1:0)}<small>/12회</small></b></div></div>
+ <div class="sec">오늘 기록</div>${c.inT!=null?row('도착 '+fmt(c.inT),c.outT!=null?'귀가 출발 '+fmt(c.outT):'지금 훈련 중입니다',c.outT!=null?'귀가':'도착'):row('아직 도착 전입니다','도착하면 바로 알림이 옵니다','대기','y')}
+ <div class="sec">최근 알림</div>${D().msgs.slice(-2).reverse().map(m=>`<div class="inp"><i>${m.t}</i>${m.x}</div>`).join('')}
+ <button class="btn ghost" data-go="chat">💬 ${b().staff[c.st].name} 코치님과 채팅하기</button>`}
+V.members=()=>{const g=S.biz==='gym',adm=S.role==='admin';head(adm?(g?'전체 회원':'전체 선수'):(g?'내 회원':'내 반 선수'),adm?`${D().mem.length}명 · ${b().staffT} 3명`:`${b().staff[tIdx()].name} ${b().staffT} 담당`);
+ return myMem().map(m=>row(`${m.name} <small style="display:inline;color:#7A8296">${m.code}</small>`,g?`${m.pass} · 잔여 ${m.left}${typeof m.left==='number'?'회':''} · ${b().staff[m.st].name}`:`${m.cls} · #${m.no} · ${b().staff[m.st].name} 코치`,'보기','','stu:'+m.code)).join('')+
+ (adm?`<div class="sec">새 ${b().memT} 등록</div><form id="addF"><div class="field"><label for="nName">이름</label><input id="nName" placeholder="예: 김하늘" required></div><div class="field"><label for="nSt">담당 ${b().staffT}</label><select id="nSt">${b().staff.map((s,i)=>`<option value="${i}">${b().staffT} ${i+1} · ${s.name}</option>`).join('')}</select></div><button class="btn" type="submit">등록하기</button></form>`:'')};
+V.check=()=>{head(S.biz==='gym'?'입장 · 퇴장 체크':'도착 · 귀가 체크','번호 4자리를 눌러주세요');
+ const d=[0,1,2,3].map(i=>`<span>${S.pin[i]||''}</span>`).join('');const r=S.result?`<div class="ok ${S.result.err?'err':''}"><b>${S.result.b}</b><span>${S.result.s}</span></div>`:'';
+ return `<div class="pin"><div class="q">${b().memT} 번호 입력</div><div class="dots">${d}</div></div><div class="keys">${[1,2,3,4,5,6,7,8,9,'←',0,'확인'].map(x=>`<button data-key="${x}" class="${x==='확인'?'go':''}">${x}</button>`).join('')}</div>${r}`};
+V.att=()=>{if(!['admin'].includes(S.role)&&!isStaff()){const c=me();head('출석 기록',`${c.name} · 12월`);
+  return `<div class="kpi"><div class="k"><i>출석</i><b>${10+(c.status!=='none'?1:0)}<small>회</small></b></div><div class="k"><i>결석</i><b>1<small>회</small></b></div></div><div class="sec">날짜별</div>${c.inT!=null?row('12월 8일 (월)','입장 '+fmt(c.inT)+(c.outT!=null?' · 퇴장 '+fmt(c.outT):''),'출석'):row('12월 8일 (월)','아직 기록 없음','대기','y')}${row('12월 6일 (토)','15:52 ~ 17:35','출석')}${row('12월 4일 (목)','감기로 결석','결석','r')}${row('12월 2일 (화)','15:55 ~ 17:40','출석')}`}
+ head('출석 현황',isStaff()?'내 담당 '+b().memT:'전체 '+b().memT);
+ return myMem().map(s=>{const[t,k]=stChip(s);return row(s.name,s.inT==null?'기록 없음':`입장 ${fmt(s.inT)}`+(s.outT!=null?` · 퇴장 ${fmt(s.outT)}`:''),t,k)}).join('')};
+V.feelock=()=>{head('🔒 원장님 전용','');return `<div class="lock"><b>원장님만 볼 수 있는 메뉴입니다</b>${S.biz==='gym'?'매출 · 회원권 결제':'회비'} 정보는 원장님 계정에서만 열립니다.<br>선생님 화면에서는 보이지 않습니다.</div><button class="btn ghost" data-go="home">홈으로</button>`};
+V.fee=()=>{if(S.role!=='admin')return V.feelock();const g=S.biz==='gym',L=D().mem,tot=L.reduce((a,m)=>a+(m.paid?m.fee:0),0);
+ head(g?'👑 매출 · 회원권':'👑 회비 관리','원장님 전용 · 미납을 누르면 완료 처리');
+ return `<div class="big"><small>12월 ${g?'매출':'회비'}</small><b>${won(tot)}</b><small>완료 ${L.filter(m=>m.paid).length}명 · 미납 ${L.filter(m=>!m.paid).length}명</small></div>`+L.map((m,i)=>row(m.name,(g?m.pass:m.cls)+' · '+won(m.fee),m.paid?'완료':'미납',m.paid?'':'r',m.paid?'':'paid:'+i)).join('')+`<button class="btn ghost" data-act="remind">미납 안내 보내기</button>`};
+V.salary=()=>{const st=b().staff,sal=s=>s.base+s.per*s.cnt;
+ if(S.role==='admin'){head('👑 직원 급여','원장님 화면 · 12월 예상');return `<div class="big"><small>12월 급여 합계</small><b>${won(st.reduce((a,s)=>a+sal(s),0))}</b><small>${b().staffT} ${st.length}명</small></div>`+st.map((s,i)=>`<div class="row"><div><b>${b().staffT} ${i+1} · ${s.name}</b><small>수업 ${s.cnt}회 · 기본급 ${won(s.base)}</small></div><span class="amt">${won(sal(s))}</span></div>`).join('')+`<button class="btn" data-act="payslip">급여 명세서 보내기</button>`}
+ if(isStaff()){const s=st[tIdx()];head('💼 내 급여',`${b().staffT} ${tIdx()+1} · ${s.name}`);
+  return `<div class="big"><small>12월 예상 급여</small><b>${won(sal(s))}</b><small>수업 ${s.cnt}회 × ${won(s.per)} + 기본급 ${won(s.base)}</small></div>`+s.hist.map((h,i)=>`<div class="row"><div><b>${11-i}월 급여</b><small>${12-i}월 5일 지급 완료</small></div><span class="amt">${won(h)}</span></div>`).join('')+`<div class="lock" style="margin-top:8px"><b>🔒 다른 선생님 급여는 비공개</b>내 급여만 볼 수 있습니다</div>`}
+ return V.home()};
+V.notice=()=>{head('공지 보내기',S.role==='admin'?'전체 '+(S.biz==='soc'?'학부모님':'회원'):'내 담당 '+b().memT);
+ return `<form id="notF"><div class="field"><label for="nTxt">공지 내용</label><textarea id="nTxt" rows="3">${S.biz==='gym'?'12월 25일(목) 크리스마스 휴관입니다. 26일부터 정상 운영합니다 🎄':'12월 20일(토) 시즌 마무리 행사가 있습니다. 유니폼 꼭 챙겨 주세요 ⚽'}</textarea></div><button class="btn" type="submit">공지 보내기</button></form><div class="sec">보낸 공지</div>`+D().msgs.slice().reverse().map(m=>`<div class="inp"><i>${m.t}</i>${m.x}</div>`).join('')};
+V.noti=()=>{head(S.role==='parent'?'알림':'공지','받은 알림과 공지');return D().msgs.slice().reverse().map(m=>`<div class="inp"><i>${m.t}</i>${m.x}</div>`).join('')};
+V.chat=()=>{const staff=S.role==='admin'||isStaff();
+ if(staff&&!S.chatWith){head('💬 채팅',S.role==='admin'?'전체 대화':'내 담당 대화');
+  return `<div class="clist">`+myMem().map(m=>{const c=D().chats[m.code],l=c[c.length-1];return `<button class="row" data-act="open:${m.code}"><div><b>${m.name}${S.biz==='soc'?' 학부모님':' 회원'}</b><small>${l?l.x.slice(0,22):'대화를 시작해 보세요'}</small></div><span class="chip">${l?l.t:'NEW'}</span></button>`}).join('')+`</div>`}
+ const code=staff?S.chatWith:me().code,m=D().mem.find(x=>x.code===code),st=b().staff[m.st];
+ const other=staff?(S.biz==='soc'?m.name+' 학부모님':m.name+' 회원'):`${st.name} ${b().staffT}님`;
+ head(other,staff?'1:1 채팅':(S.role==='parent'?m.name+' 선수 담당':'담당 '+b().staffT));
+ const msgs=D().chats[code];const mine=f=>staff?f==='s':f==='m';
+ const qk=staff?['오늘 잘했어요 👍','내일 일정 확인 부탁드려요','사진 보내 주세요 📷']:(S.biz==='gym'?['식단 사진 보낼게요 🥗','내일 PT 시간 확인해 주세요','오늘 너무 힘들었어요 😅']:['오늘 결석합니다','오늘 잘했나요?','상담 가능할까요?']);
+ return `<div class="chatwrap"><div class="msgs" id="msgs">${staff?`<button class="chip" data-act="back" style="margin-bottom:10px">← 목록</button>`:''}${msgs.map(x=>`<div class="m ${mine(x.f)?'me':''}">${mine(x.f)?`<span class="tm">${x.t}</span>`:`<div class="av">${staff?m.name[0]:st.name[0]}</div>`}<div class="bb">${x.x}</div>${mine(x.f)?'':`<span class="tm">${x.t}</span>`}</div>`).join('')}${S.typing?`<div class="m typing"><div class="av">…</div><div class="bb">입력 중...</div></div>`:''}</div>
+ <div class="quick">${qk.map(q=>`<button data-act="q:${q}">${q}</button>`).join('')}</div><form class="cin" id="chatF"><input id="cTxt" placeholder="메시지 입력" autocomplete="off"><button type="submit">전송</button></form></div>`};
+V.report=()=>{if(!dlx())return lock();const c=(S.role==='admin'||isStaff())?myMem()[0]:me(),g=S.biz==='gym';
+ head(g?'인바디 리포트':'선수 리포트',`${c.name} · ${g?'3개월 변화':'11월'}`);
+ const bars=g?[['체중',70,'62.4kg'],['체지방률',45,'24%'],['근육량',80,'23.1kg'],['출석률',92,'92%']]:[['기술',88,'88'],['체력',82,'82'],['전술 이해',75,'75'],['태도',95,'95'],['출석률',92,'92']];
+ return (g?`<div class="big"><small>체지방</small><b>-4.2kg</b><small>근육량 +1.8kg</small></div>`:'')+bars.map(r=>`<div class="rb"><span>${r[0]}</span><div><i style="width:${r[1]}%"></i></div><b>${r[2]}</b></div>`).join('')+`<div class="coach" style="margin-top:10px"><b>${b().staffT} 코멘트</b>${g?'하체 근력이 확실히 좋아졌어요! 다음 달은 상체 집중입니다.':'왼발 패스 정확도가 많이 좋아졌습니다. 다음 달은 수비 전환!'}</div>`+((S.role==='admin'||isStaff())?`<button class="btn" data-act="sendrep">리포트 보내기</button>`:'')};
+V.diet=()=>{if(!dlx())return lock();const c=(S.role==='member')?me():myMem()[0];head('🥗 식단 기록',`${c.name} 회원 · 오늘`);
+ return row('🥣 아침','그릭요거트, 바나나','320kcal')+row('🥗 점심','닭가슴살 샐러드','480kcal')+row('🍠 간식','고구마 1개','150kcal')+row('🍽️ 저녁','아직 기록 전','대기','y')+`<div class="coach"><b>트레이너 피드백</b>단백질 충분해요! 저녁만 가볍게 드세요 😊</div>`+(S.role==='member'?`<button class="btn" data-act="dietup">📷 저녁 식단 사진 올리기</button>`:'')};
+const FM=[[50,90],[20,70],[50,72],[80,70],[20,45],[50,48],[80,45],[50,22]];
+V.board=()=>{if(!dlx())return lock();const meN=S.role==='member'?me().name:'';const names=['박지후','최현우','김도윤','이서준','정우진','한지우','오민재','윤태오'];
+ head('🎯 작전판',meN?`친선경기 3-3-1 · 주황색이 ${meN} 자리`:'친선경기 3-3-1');
+ return `<div class="pitch"><div class="ln" style="left:0;right:0;top:50%;border-width:2px 0 0"></div><div class="ln" style="left:35%;width:30%;top:44%;height:12%;border-radius:50%"></div><div class="ln" style="left:25%;width:50%;bottom:-2px;height:14%"></div><div class="ln" style="left:25%;width:50%;top:-2px;height:14%"></div>${FM.map((p,i)=>`<div class="tok ${i===0?'gk':''} ${names[i]===meN?'me':''}" style="left:${p[0]}%;top:${p[1]}%">${i===0?'GK':i+1}<small>${names[i]}</small></div>`).join('')}</div><div class="coach" style="margin-top:10px"><b>코치님 메모</b>공격 시 오른쪽 공간으로 빠르게 침투!</div>`};
+function lock(){head('DELUXE 전용','');return `<div class="lock"><b>DELUXE에서 열리는 메뉴입니다</b>왼쪽에서 DELUXE를 누르면 리포트·${S.biz==='gym'?'식단':'작전판'}을 체험할 수 있습니다.</div>`}
+function render(){document.body.className=S.biz==='soc'?'soc':'';
+ if(!S.child||!D().mem.find(m=>m.code===S.child))S.child=D().mem[0].code;
+ const items=navItems();if(!V[S.tab])S.tab='home';
+ const allowed={admin:null,parent:['home','noti','chat','report','att'],member:['home','att','chat','diet','board','report','noti']};
+ if(allowed[S.role]&&!allowed[S.role].includes(S.tab))S.tab='home';
+ if(isStaff()&&S.tab==='fee')S.tab='feelock';
+ $('body').innerHTML=V[S.tab]();
+ $('nav').innerHTML=items.map(x=>`<button class="${x[0]===S.tab?'on':''}" data-go="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+ $('roleSeg').innerHTML=roles().map(r=>`<button data-v="${r[0]}" aria-pressed="${r[0]===S.role}">${r[1]}</button>`).join('');
+ $('codes').innerHTML=D().mem.map(m=>`<span data-act="stu:${m.code}">${m.name} ${m.code}</span>`).join('');
+ $('clock').textContent=fmt(simMin);const ms=$('msgs');if(ms)ms.scrollTop=ms.scrollHeight}
+function check(){const s=D().mem.find(x=>x.code===S.pin),g=S.biz==='gym';
+ if(!s){S.result={err:1,b:'번호를 찾을 수 없습니다',s:'왼쪽 목록의 4자리 번호를 눌러 보세요'};S.pin='';return}
+ simMin+=5+Math.floor(Math.random()*6);
+ if(s.status!=='in'){s.status='in';s.inT=simMin;s.outT=null;if(g&&typeof s.left==='number')s.left--;push(g?`${s.name} 회원님 ${fmt(simMin)} 입장! 오늘도 화이팅 💪${typeof s.left==='number'?` (PT 잔여 ${s.left}회)`:''}`:`${s.name} 선수가 ${fmt(simMin)}에 훈련장에 <b>도착</b>했습니다.`);S.result={b:`✓ ${s.name} ${g?'입장':'도착'}`,s:'알림을 보냈습니다'}}
+ else{simMin+=90;s.status='out';s.outT=simMin;push(g?`${s.name} 회원님 ${fmt(simMin)} 퇴장. 오늘 운동 ${Math.round((s.outT-s.inT)/6)/10}시간 🔥`:`훈련 종료. ${s.name} 선수 ${fmt(simMin)} <b>귀가 출발</b>했습니다.`);S.result={b:`✓ ${s.name} ${g?'퇴장':'귀가'}`,s:'알림을 보냈습니다'}}
+ S.child=s.code;S.pin=''}
+function sendChat(txt){const staff=S.role==='admin'||isStaff();const code=staff?S.chatWith:me().code;if(!txt||!code)return;
+ const c=D().chats[code];c.push({f:staff?'s':'m',t:fmt(simMin),x:txt.replace(/</g,'&lt;')});S.typing=true;render();
+ setTimeout(()=>{S.typing=false;const pool=staff?b().reply:b().sreply;c.push({f:staff?'m':'s',t:fmt(simMin),x:pool[c.length%pool.length]});render();
+  toast(`<span class="ph">새 메시지</span><b>${staff?D().mem.find(m=>m.code===code).name:b().staff[D().mem.find(m=>m.code===code).st].name}</b><br>답장이 도착했습니다`)},1300)}
+document.addEventListener('click',e=>{
+ const seg=e.target.closest('.seg button');
+ if(seg){const p=seg.parentElement.id;if(p==='bizSeg'){S.biz=seg.dataset.v;S.role='admin';S.tab='home';S.chatWith=null}else if(p==='planSeg')S.plan=seg.dataset.v;else{S.role=seg.dataset.v;S.tab='home';S.chatWith=null}
+  document.querySelectorAll('#bizSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.biz));document.querySelectorAll('#planSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.plan));S.result=null;render();return}
+ const go=e.target.closest('[data-go]');if(go){S.tab=go.dataset.go;S.result=null;if(S.tab==='chat')S.chatWith=null;render();$('body').scrollTop=0;return}
+ const k=e.target.closest('[data-key]');if(k){const v=k.dataset.key;if(v==='←')S.pin=S.pin.slice(0,-1);else if(v==='확인'){if(S.pin.length===4)check()}else if(S.pin.length<4){S.pin+=v;S.result=null}render();return}
+ const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+ if(act.startsWith('stu:')){S.child=act.slice(4);S.role='member';S.tab='home';S.chatWith=null;render();$('body').scrollTop=0;return}
+ if(act.startsWith('open:')){S.chatWith=act.slice(5);render();return}
+ if(act==='back'){S.chatWith=null;render();return}
+ if(act.startsWith('q:')){sendChat(act.slice(2));return}
+ if(act.startsWith('hw:')){const h=S.hw[S.biz+me().code];h[+act.slice(3)]=!h[+act.slice(3)];if(h.every(Boolean))toast('<b>🎉 오늘 할 일 완료!</b><br>담당 선생님께 전달됩니다.');render();return}
+ if(act.startsWith('paid:')){const m=D().mem[+act.slice(5)];m.paid=true;toast(`<b>납부 완료 처리</b><br>${m.name} · ${won(m.fee)}`);render();return}
+ if(act==='remind'){const un=D().mem.filter(m=>!m.paid);if(!un.length){toast('<b>미납이 없습니다</b>');return}push(`<b>[안내]</b> ${un.map(m=>m.name).join(', ')}님 12월 ${S.biz==='gym'?'회원권':'회비'} 납부를 부탁드립니다.`);render();return}
+ if(act==='payslip'){toast(`<b>급여 명세서 발송</b><br>${b().staffT} ${b().staff.length}명에게 각자 본인 명세서만 전달됐습니다.`);return}
+ if(act==='sendrep'){push(`<b>[리포트]</b> 이번 달 리포트가 도착했습니다 📊`);return}
+ if(act==='dietup'){toast('<b>📷 식단 사진 업로드 완료</b><br>트레이너님께 바로 전달됩니다.');return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='chatF'){const v=$('cTxt').value.trim();sendChat(v);return}
+ if(e.target.id==='addF'){const n=$('nName').value.trim();if(!n)return;const code=String(8000+D().mem.length*137).slice(0,4);const st=+$('nSt').value;
+  D().mem.push(S.biz==='gym'?{code,name:n,pass:'PT 10회',left:10,st,fee:600000,paid:false,status:'none',inT:null,outT:null}:{code,name:n,no:D().mem.length+10,cls:'초등부 선수반',st,fee:150000,paid:false,status:'none',inT:null,outT:null});D().chats[code]=[];
+  toast(`<b>등록 완료</b><br>${n}님 번호는 ${code}입니다. 출석체크에서 눌러 보세요.`);render()}
+ if(e.target.id==='notF'){const t=$('nTxt').value.trim();if(t){push('<b>[공지]</b> '+t);render()}}
+});
+document.addEventListener('keydown',e=>{if(S.tab!=='check'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(/^[0-9]$/.test(e.key)&&S.pin.length<4){S.pin+=e.key;render()}else if(e.key==='Backspace'){S.pin=S.pin.slice(0,-1);render()}else if(e.key==='Enter'&&S.pin.length===4){check();render()}});
+render();
+</script></body></html>
